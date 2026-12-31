@@ -3330,6 +3330,129 @@
         padding: 18px 16px 28px;
       }
     }
+
+    /* Review / verification flag badges & media anchor slots */
+    .verify-chip {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #f8eed8;
+      color: #8b5a1e;
+      border: 1px solid #e5cf9e;
+      vertical-align: middle;
+    }
+
+    details.hb-review-box,
+    details.hb-media-box {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #faf6ee;
+      padding: 10px 14px;
+    }
+
+    details.hb-review-box {
+      border-color: #e5d2a7;
+      background: #fcf7eb;
+    }
+
+    details.hb-review-box > summary,
+    details.hb-media-box > summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    details.hb-review-box > summary {
+      color: #80521b;
+    }
+
+    details.hb-review-box > summary::-webkit-details-marker,
+    details.hb-media-box > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.hb-review-box > summary::after,
+    details.hb-media-box > summary::after {
+      content: "展开 ▾";
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    details.hb-review-box[open] > summary::after,
+    details.hb-media-box[open] > summary::after {
+      content: "收起 ▴";
+    }
+
+    .hb-review-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #6b4719;
+    }
+
+    .hb-review-list li + li {
+      margin-top: 5px;
+    }
+
+    .media-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .media-slot {
+      border: 1.5px dashed #cfc5b1;
+      border-radius: 10px;
+      background: #fffdf9;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .media-slot-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .media-slot-alt {
+      color: var(--ink-secondary);
+    }
+
+    .cpd-verify-line {
+      margin-top: 2px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #fbf2de;
+      border: 1px solid #e7d19f;
+      color: #7c4f18;
+      font-size: 11.8px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .media-slot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4872,194 +4995,396 @@
       },
       {
         num: 9, group: 'element', title: '第9章 IA族元素：钠和钾',
-        subtitle: '碱金属性质、焰色试验与钠钾重要化合物',
-        outline: ['9.1.1 物理性质', '9.1.2 化学性质', '9.2 焰色试验', '9.3 重要化合物'],
+        subtitle: '已同步《碱金属化学.md》· 性质递变、焰色试验与钠钾化合物',
+        outline: ['9.1 钠和钾的性质', '9.2 焰色试验', '9.3 钠和钾的重要化合物'],
         elements: [3, 11, 19],
         sections: [
           {
-            h: '碱金属递变规律',
+            h: '核心概念与递变规律',
             items: [
               '物理性质（Li→Na→K→Rb→Cs）：银白色柔软金属，密度总体增大（但 <strong>K &lt; Na</strong>），熔沸点逐渐降低，导热导电好。',
-              '化学性质：均剧烈与水反应放 H₂，活泼性增强；在空气中燃烧产物不同：<strong>Li → Li₂O，Na → Na₂O₂（淡黄），K → KO₂（超氧化钾）</strong>。均需浸在煤油中保存（Li 密度小需石蜡封存）。'
+              '化学性质：活泼性自上而下增强，均需隔绝空气与水保存；与 O₂ 加热反应：Na 生成淡黄色 <strong>Na₂O₂</strong>，K 生成更复杂的 <strong>KO₂</strong>。',
+              '焰色试验：<strong>Na⁺ 黄色</strong>；<strong>K⁺ 紫色（须透过蓝色钴玻璃滤去痕量 Na⁺ 黄光）</strong>；Li⁺ 紫红。铂丝先用稀盐酸蘸洗灼烧，利用生成氯化物易挥发除杂。'
             ]
           },
           {
-            h: '焰色试验与重要化合物对比',
+            h: '关键化合物与性质对照（依据笔记）',
+            table: {
+              headers: ['化学式', '名称 / 俗名', '颜色 / 外观', '酸碱性', '制备 / 热稳定性说明'],
+              rows: [
+                ['Na₂O / K₂O', '氧化钠 / 氧化钾', 'Na₂O 为白色固体', '碱性氧化物 [待核对：原PPT未展开酸碱反应细节]', '常温下由单质氧化生成'],
+                ['Na₂O₂', '过氧化钠', '淡黄色 / 黄色固体粉末', '[待核对：原PPT未提供与水/二氧化碳反应]', '钠在空气/氧气中加热或点燃生成'],
+                ['KO₂', '超氧化钾', '[待核对：原PPT未说明颜色与物态]', '[待核对：原PPT未展开性质]', '钾在氧气中稍加热燃烧生成'],
+                ['NaOH', '氢氧化钠', '[待核对：原PPT未提供物理外观与熔沸点]', '强碱（水中完全解离出 Na⁺ 与 OH⁻）', '[待核对：原PPT未提供热稳定性数据]'],
+                ['Na₂CO₃', '碳酸钠（苏打）', '白色无气味粉末或颗粒', '[待核对：原PPT未说明水溶液碱性/pH]', '[待核对：原PPT未提供热稳定性对比]'],
+                ['NaHCO₃', '碳酸氢钠（小苏打）', '[待核对：原PPT未提供物理外观]', '[待核对：原PPT未说明水溶液酸碱性]', '[待核对：原PPT未提供受热分解反应]']
+              ]
+            }
+          },
+          {
+            h: '核心反应与易错点',
             items: [
-              '焰色试验（物理变化）：<strong>Na⁺ 黄色</strong>；<strong>K⁺ 紫色（须透过蓝色钴玻璃滤去痕量 Na⁺ 黄光）</strong>；Li⁺ 紫红。',
-              '<strong>Na₂CO₃（纯碱） vs NaHCO₃（小苏打）</strong>：热稳定性 Na₂CO₃ &gt; NaHCO₃（2NaHCO₃ = Δ = Na₂CO₃ + CO₂↑ + H₂O）；溶解度（同温）Na₂CO₃ &gt; NaHCO₃；等浓度碱性 Na₂CO₃ &gt; NaHCO₃。'
+              '钠在氧气中加热：2Na(s) + O₂(g) =（Δ）= Na₂O₂(s) [待核对：9.1.1.pptx 原文误印为 O₂(s)]。',
+              '碳酸钠检验沉淀：Na₂CO₃ + CaCl₂ = 2NaCl + CaCO₃↓。',
+              '碳酸氢钠与氢氧化钙：2NaHCO₃ + Ca(OH)₂ = Na₂CO₃ + CaCO₃↓ + 2H₂O [待核对：原PPT未标明过量/少量条件]。',
+              '钾燃烧产物为 KO₂ [需对照原图配平：原PPT未给出完整配平方程式]；工业电解熔融 NaCl 制钠 [需对照原图配平：原PPT仅展示装置图，未列电极反应与总反应]。'
             ]
           }
+        ],
+        reviewNotes: [
+          '[待核对] Na₂O/K₂O 晶体结构与熔沸点、酸碱反应细节；Na₂O₂/KO₂ 结构及与水/CO₂ 反应',
+          '[待核对] 9.1.1.pptx 文本中“O₂(s)”笔误（应为 O₂(g)）及“具有抗腐蚀性”语境',
+          '[需对照原图配平] 钾与氧气生成 KO₂ 的完整方程式；电解熔融 NaCl 的电极反应与总反应',
+          '[待核对] 碱金属与 O₂ 反应递变表 Li/Rb/Cs 三行及钠、钾化学性质比较填空表',
+          '[待核对] 焰色反应本质（物理变化/电子跃迁机理）；金属丝稀盐酸蘸洗反应式 [需对照原图配平]',
+          '[待核对] NaOH/Na₂CO₃/NaHCO₃ 外观、溶液酸碱性与热稳定性数据；2NaHCO₃ + Ca(OH)₂ 的过量/少量条件'
+        ],
+        mediaAnchors: [
+          { id: '图1 (9.1)', alt: '碱金属族元素卡片总览（Li电池、Na食盐、KNO₃化肥、Rb烟花、Cs原子钟、Fr放射性）' },
+          { id: '图2 (9.1)', alt: 'Na（+11: 2,8,1）与 K（+19: 2,8,8,1）原子核外电子排布结构图' },
+          { id: '图3 (9.1.1)', alt: '金属钠、金属钾试剂瓶保存实物图（浸没于液体试剂中）' },
+          { id: '图4 (9.1)', alt: '钠在空气中加热燃烧生成淡黄色过氧化钠的实验装置示意图' },
+          { id: '图5 (9.1.1)', alt: '电解熔融氯化钠制钠工业装置结构图（阴极、阳极、液体钠及 Cl₂ 出口）' },
+          { id: '图6–8 (9.2)', alt: '烟花色彩对照图、金属焰色反应火焰对比组图及铂丝实物图' },
+          { id: '图9–10 (9.3)', alt: 'Na₂CO₃ + CaCl₂ 与 2NaHCO₃ + Ca(OH)₂ 反应方程式矢量图' }
         ]
       },
       {
         num: 10, group: 'element', title: '第10章 IIA族元素：镁和钙',
-        subtitle: '镁钙性质、重要化合物、硬水与 Mg²⁺/Ca²⁺ 检验',
-        outline: ['10.1.1 物理性质', '10.1.2 化学性质', '10.2 镁化合物', '10.3 钙化合物', '10.4 Mg²⁺与Ca²⁺检验'],
+        subtitle: '已同步《碱土金属化学.md》· 镁钙性质、重要化合物与离子检验',
+        outline: ['10.1 镁和钙单质', '10.2 镁的重要化合物', '10.3 钙的重要化合物', '10.4 Mg²⁺与Ca²⁺检验'],
         elements: [4, 12, 20, 56],
         sections: [
           {
-            h: '镁与钙的关键化学性质',
+            h: '核心概念与存在形式',
             items: [
-              '与水：Mg 与冷水极慢、与沸水放 H₂；Ca 与冷水较剧烈反应。均与稀酸迅速放 H₂。',
+              '镁为地壳第 8 丰富元素（约 2%），主要矿物：菱镁矿（MgCO₃）、白云石（CaMg(CO₃)₂）与光卤石（KCl·MgCl₂·H₂O [待核对：未标常见 6 个结晶水]）。',
+              '碱土金属价电子排布均为 ns²，易失 2 个电子呈 +2 价；Mg 与冷水极慢、与沸水放 H₂，Ca 与冷水较剧烈反应；均与稀酸迅速放 H₂。',
               '特殊燃烧：<strong>2Mg + CO₂ =（点燃）= 2MgO + C</strong>（镁失火严禁用 CO₂ 扑灭）；<strong>3Mg + N₂ =（点燃）= Mg₃N₂</strong>。'
             ]
           },
           {
-            h: '化合物用途与离子检验',
+            h: '关键化合物与性质（依据笔记）',
+            table: {
+              headers: ['化学式', '名称 / 俗名', '颜色 / 外观', '酸碱性', '热稳定性 / 备注'],
+              rows: [
+                ['MgO', '氧化镁', '白色粉末', '碱性氧化物', '工业煅烧温度存在差异 [待核对：950℃ vs 550℃ vs 250~800℃]'],
+                ['MgCl₂·6H₂O', '六水氯化镁', '白色片状晶体', '中性盐', '常见工业原料'],
+                ['MgSO₄·7H₂O', '七水硫酸镁（泻盐）', '无色/白色颗粒晶体', '中性盐', '食品级/医药级常见'],
+                ['CaO', '氧化钙（生石灰）', '白色粉末', '强碱性氧化物', '[待核对：10.3制取页第1条误写“镁燃烧生成氧化镁”]'],
+                ['Ca(OH)₂', '氢氧化钙（熟石灰）', '白色微溶粉末', '强碱', '[待核对：原文写“生成对应的钙盐氢氧化钙”笔误]'],
+                ['CaSO₄·2H₂O', '硫酸钙（石膏）', '白色粉末', '中性盐', '[待核对：熟石膏文字 CaSO₄·H₂O vs 式 (CaSO₄)₂H₂O]']
+              ]
+            }
+          },
+          {
+            h: 'Mg²⁺ 与 Ca²⁺ 离子检验',
             items: [
-              '重要化合物：MgO（耐火材料）、Mg(OH)₂（中和胃酸）、CaO（生石灰干燥剂）、Ca(OH)₂（熟石灰/澄清石灰水）、CaCO₃（石灰石）、石膏 CaSO₄·2H₂O、熟石膏 2CaSO₄·H₂O。',
-              '<strong>Ca²⁺ 检验</strong>：焰色呈砖红色；加草酸铵 (NH₄)₂C₂O₄ 生<strong>白色 CaC₂O₄ 沉淀</strong>（不溶于醋酸，溶于稀盐酸）。',
-              '<strong>Mg²⁺ 检验</strong>：加 NaOH 生<strong>白色 Mg(OH)₂ 沉淀</strong>（不溶于过量 NaOH，溶于 NH₄Cl 溶液及稀酸）。'
+              '<strong>Mg²⁺ 检验</strong>：加氨水/NaOH 生成白色 Mg(OH)₂ 沉淀，加 NH₄Cl 可溶解 [待核对：原PPT上述两式中氯化镁均写为 MgCl(aq)，疑漏下标 2]。',
+              '<strong>Ca²⁺ 检验</strong>：焰色呈砖红色；滴加草酸铵 (NH₄)₂C₂O₄ 生白色 CaC₂O₄ 沉淀（不溶于醋酸，溶于稀盐酸）。'
             ]
           }
+        ],
+        reviewNotes: [
+          '[待核对] 原PPT光卤石化学式写为 KCl·MgCl₂·H₂O，未标注常见的 6 个结晶水',
+          '[待核对] 10.1 单质部分未涉及配位数、几何构型及轨道杂化关键词',
+          '[待核对] 氧化镁煅烧温度差异：950℃ vs 箭头 550℃ vs 碳酸镁页 250℃~800℃',
+          '[待核对] 10.3 氧化钙制取第 1 条误写“镁在空气里燃烧生成氧化镁”；氢氧化钙页笔误“生成对应的钙盐氢氧化钙”',
+          '[待核对] 硫酸钙页熟石膏文字写 CaSO₄·H₂O，反应式写 (CaSO₄)₂H₂O',
+          '[待核对] 10.4 镁离子检验两式中氯化镁均写为 MgCl(aq)，疑漏写下标 2 且需配平'
+        ],
+        mediaAnchors: [
+          { id: '图10.1-1', alt: 'Be、Mg、Ca、Sr、Ba、Ra 原子壳层结构示意图' },
+          { id: '图10.1-2', alt: '碱土金属电子层排布与 ns² 价电子构型表' },
+          { id: '图10.1-3', alt: '镁带在氯气中加热燃烧的明亮火焰与白烟实验图' },
+          { id: '图10.1-4', alt: '钙与酸/水反应实验视频占位' },
+          { id: '图10.2-1~4', alt: '氧化镁白色粉末、六水氯化镁晶体、七水硫酸镁（泻盐）、碳酸镁白色粉末实物图' },
+          { id: '图10.3-1~3', alt: '氧化钙粉末、硫酸钙粉末、氯化钙块状固体实物图' },
+          { id: '图10.4-1~2', alt: 'Mg²⁺ 沉淀/NH₄Cl 溶解实验视频占位；Ca²⁺ 草酸铵沉淀、酸溶及砖红色焰色实验视频占位' }
         ]
       },
       {
         num: 11, group: 'element', title: '第11章 IIIA族元素：铝',
-        subtitle: '铝的两性、重要化合物与霍尔-埃鲁法炼铝',
-        outline: ['11.1.1 物理性质', '11.1.2 化学性质', '11.2 重要化合物', '11.3 铝的冶炼'],
+        subtitle: '已同步《铝的性质与应用.md》· 两性性质、化合物与铝的冶炼',
+        outline: ['11.1 铝的性质', '11.2 氧化铝与明矾', '11.3 铝的冶炼与矿物'],
         elements: [13, 4],
         sections: [
           {
-            h: '两性核心与经典反应',
+            h: '核心概念与铝的两性',
             items: [
-              '铝、Al₂O₃、Al(OH)₃ 均为典型两性物质：<strong>既溶于强酸，又溶于强碱</strong>（生成 [Al(OH)₄]⁻），但 <strong>Al(OH)₃ 不溶于过量氨水</strong>（区别于 Zn(OH)₂！）。',
-              '<strong>铝热反应</strong>：2Al + Fe₂O₃ =（高温）= 2Fe + Al₂O₃（放热极剧烈，用于焊铁轨与冶炼难熔金属）。常温遇浓 H₂SO₄/浓 HNO₃ <strong>钝化</strong>。'
+              '铝位于第 3 周期 IIIA 族，价电子排布 3s²3p¹；同族 B/Ga/In/Tl 递变数据在当前 PPT 中未展开 [待核对]。',
+              '铝遇冷浓硝酸或浓硫酸<strong>钝化</strong>，表面形成致密 Al₂O₃ 薄膜阻止内部继续反应 [待核对：原PPT未单列浓硫酸钝化方程式]。',
+              '铝与强碱：2Al + 2NaOH + 6H₂O → 2NaAlO₂ + 3H₂↑ [需对照原图配平：若生成 NaAlO₂ 水系数应为 2，若水为 6 产物对应 Na[Al(OH)₄]]。',
+              '航空材料对比：波音 787 机身材料中铝占 <strong>20%</strong>（波音 777 使用 <strong>50%</strong> 铝）。'
             ]
           },
           {
-            h: '铝的工业冶炼与明矾净水',
+            h: '关键化合物与矿物（依据笔记）',
+            table: {
+              headers: ['化学式', '名称', '颜色 / 外观', '酸碱性 / 水溶性', '关键数据 / 用途'],
+              rows: [
+                ['Al₂O₃', '氧化铝', '白色无臭无味固体', '两性氧化物 [待核对：原PPT写“溶于水”，疑漏“难/不”字]', '高硬度，熔点 2054℃、沸点 2980℃；研磨与切割材料'],
+                ['Al(OH)₃', '氢氧化铝', '非晶形白色粉末/胶状', '两性（不溶于过量氨水）', '抗酸胃药、阻燃、吸附净水'],
+                ['KAl(SO₄)₂·12H₂O', '硫酸铝钾（明矾）', '白色结晶/粉末', 'Al³⁺ 水解显酸性', '电离出 K⁺、Al³⁺、SO₄²⁻，Al³⁺ 水解生成胶体净水'],
+                ['KAl₂(AlSi₃O₁₀)(OH)₂', '云母', '片状矿物', '硅酸盐矿物', '含 SiO₂ 45.2%、Al₂O₃ 38.5%、K₂O 11.8%、H₂O 4.5% [待核对：原PPT未列具体用途]']
+              ]
+            }
+          },
+          {
+            h: '铝的冶炼与易错勘误',
             items: [
-              '<strong>电解熔融 Al₂O₃</strong>：2Al₂O₃(熔融) =（冰晶石 Na₃AlF₆、通电）= 4Al + 3O₂↑。冰晶石作<strong>助熔剂</strong>大幅降低熔点；不用 AlCl₃（共价分子不导电）。',
-              '明矾 KAl(SO₄)₂·12H₂O：Al³⁺ 水解生成胶体 Al(OH)₃ 吸附悬浮杂质沉降（物理吸附净水，不杀菌）。'
+              '<strong>电解熔融 Al₂O₃</strong>（加冰晶石 Na₃AlF₆ 作助熔剂）：2Al₂O₃(熔融) =（冰晶石、通电）= 4Al + 3O₂↑。',
+              '铝土矿提纯残渣表述：原 PPT 写为“除去残渣氧化亚铁（FeO）、硅铝酸钠等” [待核对：与常见教材 Fe₂O₃ 不同]。'
             ]
           }
+        ],
+        reviewNotes: [
+          '[待核对] 原PPT未提供同族 B、Ga、In、Tl 的周期/族递变规律、原子半径、氧化态及惰性电子对效应',
+          '[待核对] 原PPT未单独写出浓硫酸钝化的化学方程式',
+          '[需对照原图配平] 铝与 NaOH 反应原PPT写作 2Al + 2NaOH + 6H₂O → 2NaAlO₂ + 3H₂↑（需核对 NaAlO₂ 还是 Na[Al(OH)₄]）',
+          '[待核对] 氧化铝晶体形态未给具体晶型（如 α/γ 型）或 Al³⁺ 配位数/几何构型',
+          '[待核对] 11.2 节开头将氧化铝写为“溶于水的白色固体”，疑似漏写“难/不”字笔误',
+          '[待核对] 云母矿物未列具体用途；11.3 节残渣写为 FeO（部分教材为 Fe₂O₃）'
+        ],
+        mediaAnchors: [
+          { id: '图1-1~1-5 (11.1)', alt: '铝箔、铝型材、波音 787/777 机身铝占比图、金属铝粉、铝板质感实物图' },
+          { id: '图2-1~2-4 (11.2)', alt: '氧化铝白色粉末、硫酸铝钾实物图、KAl(SO₄)₂ 电离公式图、Al³⁺ 水解平衡公式图' },
+          { id: '图3-1~3-3 (11.3)', alt: '长石矿物、片状云母矿物、红褐色铝土矿矿石实物图' }
         ]
       },
       {
         num: 12, group: 'element', title: '第12章 IVA族元素：碳和硅',
-        subtitle: '同素异形体、碳化物、气体燃料、硅与硅酸盐工业',
-        outline: ['12.1 碳族与同素异形体', '12.2.1–12.2.2 氧化物/碳酸盐', '12.2.3 碳化物', '12.2.4 气体燃料', '12.3 硅与硅酸盐工业'],
+        subtitle: '已同步《碳与硅化学.md》· 同素异形体、碳硅化合物与勘误',
+        outline: ['12.1 碳族与同素异形体', '12.2 碳的氧化物与碳酸盐', '12.3 硅与二氧化硅'],
         elements: [6, 14, 50, 82],
         sections: [
           {
-            h: '碳及其重要化合物',
+            h: '核心概念与数据口径差异',
             items: [
-              '同素异形体：金刚石（共价晶体、极硬绝缘）、石墨（混合晶体、层状导电润滑）、C₆₀（分子晶体）。',
-              'CO（不成盐氧化物、还原性、与血红蛋白结合致中毒） vs CO₂（酸性氧化物、温室效应）。',
-              '无机碳化物：CaC₂ + 2H₂O = Ca(OH)₂ + C₂H₂↑；SiC（金刚砂，耐高温磨料）。',
-              '气体燃料：<strong>水煤气</strong>（CO + H₂）、<strong>发生炉煤气</strong>（CO + N₂）。'
+              '<strong>同素异形现象与同素异形体</strong>：同种元素形成的不同单质（结构不同、可互相转化）。来源提及碳有 4 种同素异形体 [待核对：当前检索文本仅明确呈现金刚石与石墨]。',
+              '金刚石：正四面体三维网状共价晶体；石墨：层内键长 <strong>142 pm</strong>，层间间距 <strong>335 pm</strong>（层间弱键）。',
+              '硅为第 3 周期 IVA 族类金属，地壳第二丰富元素：丰度存在两处记录（<strong>27.6%</strong> vs <strong>26.4%</strong> [待核对]）；晶体硅熔点两处记录（<strong>1410℃</strong> vs <strong>1414℃</strong> [待核对]）。'
             ]
           },
           {
-            h: '硅制备与三大硅酸盐工业',
+            h: '关键化合物与性质（依据笔记）',
+            table: {
+              headers: ['化学式', '名称 / 俗名', '颜色 / 外观', '酸碱性', '熔沸点 / 用途要点'],
+              rows: [
+                ['CO', '一氧化碳', '无色无味有毒气体', '— [待核对：原PPT未标酸碱性]', '熔点 -205.1℃，沸点 -191.5℃；难溶于水，密度比空气略小'],
+                ['CO₂', '二氧化碳', '无色无味气体', '酸性氧化物', '高炉炼铁还原产物；干冰升华'],
+                ['SiC', '碳化硅（金刚砂）', '纯品无色透明；工业品浅黄~黑', '— [待核对：原PPT未标酸碱性]', '硬度仅次于金刚石；研磨剂、耐火材料、功能陶瓷'],
+                ['SiO₂', '二氧化硅', '无色透明/白色网状晶体', '酸性氧化物', '仅能与 HF、热浓强碱等反应']
+              ]
+            }
+          },
+          {
+            h: '核心反应与原课件勘误',
             items: [
-              '粗硅与提纯：SiO₂ + 2C =（高温）= Si + 2CO↑ → Si + 3HCl → SiHCl₃ → 氢气还原得高纯单晶 Si（芯片）；SiO₂ 用于光导纤维。',
-              'SiO₂ 化学性质：不溶于水与一般酸，但可与 <strong>HF</strong>（刻蚀玻璃）和 <strong>强碱</strong> 反应（磨口玻璃瓶不能用玻璃塞装 NaOH）。',
-              '硅酸盐工业：<strong>普通玻璃</strong>（纯碱+石灰石+石英砂）、<strong>水泥</strong>（黏土+石灰石）、<strong>陶瓷</strong>（黏土）。'
+              '实验室制 CO₂：CaCO₃ + HCl → CaCl₂ + H₂O + CO₂ [需对照原图配平：HCl 系数应为 2]。',
+              'SiO₂ + 2NaOH → Na₂SiO₃ + H₂O [待核对：12.3.2.pptx 玻璃原料写纯碱，但反应式写 NaOH]。',
+              '水玻璃与 CO₂ 和水反应制硅酸胶体 [需对照原图配平：原PPT仅文字提及，未给方程式]。',
+              '碳族周期表配图勘误：12碳和硅.pptx 示意图中 <strong>Sn 的位置被误标为 Sr</strong> [待核对]。'
             ]
           }
+        ],
+        reviewNotes: [
+          '[待核对] Ge、Sn、Pb 具体单质与化合物反应在当前来源中未展开',
+          '[待核对] 12碳和硅.pptx 周期表配图中 Sn 误标为 Sr',
+          '[待核对] 4 种碳同素异形体的完整列表（文本仅明确呈现金刚石与石墨）',
+          '[待核对] CO 与 SiC 的酸碱性在原PPT中未标注',
+          '[需对照原图配平] 实验室制 CO₂ 原文缺 HCl 系数 2；水玻璃与 CO₂/H₂O 反应式未列出',
+          '[待核对] 硅地壳丰度（27.6% vs 26.4%）与晶体硅熔点（1410℃ vs 1414℃）两份 PPT 口径差异',
+          '[待核对] 12.3.2.pptx “碳酸盐反应生成硅酸盐和水”及玻璃原料写纯碱却配 NaOH 的原文笔误'
+        ],
+        mediaAnchors: [
+          { id: '图1–3 (12.1)', alt: 'IVA 族周期表位置图（需将 Sr 修正为 Sn）；C/Si 元素信息卡片' },
+          { id: '图4–7 (12.1)', alt: '金刚石正四面体网状结构图、石墨片层参数图（142 pm / 335 pm）、性质对比表与 C+O₂ 氧化还原图' },
+          { id: '图8/表1 (12.2)', alt: 'Fe₂O₃ + 3CO → 2Fe + 3CO₂ 氧化还原机理图与 CO₂/碳酸实验汇总表' },
+          { id: '图9–10 (12.3)', alt: '晶体硅正四面体共价网状结构示意图与硅样品外观图' },
+          { id: '图11 (12.3.2)', alt: '二氧化硅正四面体三维网状结构图（黑球 Si，红球 O）' }
         ]
       },
       {
         num: 13, group: 'element', title: '第13章 VA族元素：氮和磷',
-        subtitle: '氮气、氮氧化物、硝酸工业、硝酸盐分解、氨与磷',
-        outline: ['13.1 氮气', '13.2 氮氧化物', '13.3 硝酸', '13.4 硝酸盐与检验', '13.5 氨', '13.6 铵盐', '13.7 磷及磷酸盐'],
+        subtitle: '已同步《氮族元素化学.md》· 氮氧化物、硝酸、氨与磷',
+        outline: ['13.1 氮气与哈伯法', '13.2 氮氧化物', '13.3 硝酸与王水', '13.4 硝酸盐分解', '13.5 氨气', '13.7 磷及氧化物'],
         elements: [7, 15],
         sections: [
           {
-            h: '硝酸工业与硝酸盐规律',
+            h: '核心概念与工业条件',
             items: [
-              '<strong>氨氧化法制硝酸</strong>：4NH₃ + 5O₂ → 4NO + 6H₂O → 2NO + O₂ = 2NO₂ → 3NO₂ + H₂O = 2HNO₃ + NO。',
-              '浓 HNO₃ 具强氧化性（与 Cu 放红棕 <strong>NO₂</strong>，稀 HNO₃ 放无色 <strong>NO</strong>）；见光分解，需存放在棕色瓶中。',
-              '<strong>硝酸盐热分解三大规律</strong>：K~Na → 亚硝酸盐 + O₂；Mg~Cu → 氧化物 + NO₂ + O₂；Ag/Hg → 金属单质 + NO₂ + O₂。',
-              '<strong>NO₃⁻ 棕色环检验</strong>：加 FeSO₄ 混匀后沿管壁慢加浓 H₂SO₄，液面交界出现棕色环 [Fe(NO)]²⁺。'
+              '氮原子 2s²2p³ 半充满稳定，N₂ 含高键能 N≡N 三键；哈伯法合成氨工艺：进料 <strong>1:3</strong>、<strong>200 atm</strong>、<strong>450℃</strong>、铁催化剂及冷凝液化循环。',
+              'As 物理常数反常记录：熔点 817℃ 而升华温度 613℃ [待核对：可能对应高压熔点]。',
+              '实验室制氨：NH₄Cl 晶体与熟石灰固体共热，向下排空气法收集，蘸浓盐酸/浓硝酸玻璃棒靠近管口冒白烟验满 [待核对：碱石灰干燥细节未完整出现]。'
             ]
           },
           {
-            h: '氮气、氨气、铵盐与磷',
+            h: '氮的氧化物与王水对照（依据笔记）',
+            table: {
+              headers: ['化学式', '名称 / 价态', '颜色 / 外观', '酸碱性', '核心性质 / 核对提示'],
+              rows: [
+                ['NO', '一氧化氮 (+2)', '无色有毒气体 [待核对：无味 vs 刺激性气味]', '非酸性氧化物', '易与 O₂ 反应；难溶于水，密度比空气大'],
+                ['N₂O₃', '三氧化二氮 (+3)', '暗蓝色气体', '酸性（HNO₂ 酸酐）', '[待核对：13.2.pptx 未详述热稳定性与反应]'],
+                ['NO₂', '二氧化氮 (+4)', '红棕色刺激性有毒气体', '非酸性氧化物', '与水歧化生成 HNO₃ 和 NO [待核对：原文另提生成 HNO₂ 但无式]'],
+                ['N₂O₄', '四氧化二氮 (+4)', '无色气体', '非酸性氧化物', '[待核对：13.2.pptx 未详述与 NO₂ 平衡细节]'],
+                ['N₂O₅', '五氧化二氮 (+5)', '白色固体', '酸性（HNO₃ 酸酐）', '[待核对：13.2.pptx 未详述热稳定性]'],
+                ['王水', '浓硝酸:浓盐酸 = 1:3', '[待核对：未描述颜色外观]', '极强氧化/配位酸', '可溶解 Au、Pt [待核对：未提现配现用条件]']
+              ]
+            }
+          },
+          {
+            h: '核心反应与配平核对',
             items: [
-              'N₂ 分子含高键能 <strong>N≡N 三键</strong>，常温极稳定；工业合成氨：N₂ + 3H₂ ⇌ 2NH₃。',
-              'NH₃ 极易溶于水（喷泉实验），水溶液显弱碱性；实验室制法：2NH₄Cl + Ca(OH)₂ =（Δ）= CaCl₂ + 2NH₃↑ + 2H₂O。',
-              '磷：白磷（P₄ 剧毒自燃，水下保存）与红磷；H₃PO₄ 为中强三元酸；Ca(H₂PO₄)₂ 为常见可溶磷肥（过磷酸钙）。'
+              '氨氧化制硝酸、硝酸盐热分解（K~Na / Mg~Cu / Ag~Hg 三分区；活动 3/4 观察到 NO₂ 液化与 O₂ 复燃 [待核对：具体实验物质名称]）。',
+              '磷燃烧（空气充足）：4P + 5O₂ → 2P₂O₅ [需对照原图配平：13.7.pptx 写作 P₂O₅ 缺系数 2]。',
+              '磷燃烧（空气不足）：4P + 3O₂ → 2P₂O₃ [需对照原图配平：13.7.pptx 写作 P₂O₃ 缺系数 2]。'
             ]
           }
+        ],
+        reviewNotes: [
+          '[待核对] 13.1.pptx 红热条件反应式未标明箭头与加热符号；As 熔点 817℃ 高于升华 613℃',
+          '[待核对] 13.2.pptx 对 NO 气味同时出现“无味”与“刺激性气味”',
+          '[待核对] N₂O₃、N₂O₄、N₂O₅ 的热稳定性与平衡细节未在来源详述；NO₂ 生成 HNO₂ 缺对应方程式',
+          '[待核对] 硝酸.pptx 未描述王水颜色外观及现配现用条件',
+          '[待核对] 13.4.2.pptx 活动 3 与活动 4 的具体实验硝酸盐名称',
+          '[待核对] 13.5.pptx 氨气干燥剂（碱石灰等）细节未完整出现',
+          '[需对照原图配平] 13.7.pptx 磷燃烧两式产物计量数均缺 2（应为 2P₂O₅ 与 2P₂O₃）'
+        ],
+        mediaAnchors: [
+          { id: '图13.1-1~3', alt: 'VA 族周期表位置图、VA 族物理常数对比表、氮原子 2s²2p³ 结构图' },
+          { id: '图13.1-4~5', alt: '哈伯法合成氨工艺流程图（1:3、200 atm、450℃、Fe催化剂）与自然界氮循环图' },
+          { id: '图13.2-1', alt: 'NH₄NO₃ 受热分解生成 N₂O 与 H₂O 方程式图' },
+          { id: '图13.3-1~2', alt: '实验室制硝酸曲颈瓶蒸馏装置图与雷电固氮现象图' },
+          { id: '图13.4-1', alt: '金属活动性顺序与硝酸盐热分解产物分区表' },
+          { id: '图13.5-1~2', alt: 'NH₃ 电子式与三角锥型构型图；固+固加热制氨装置图' },
+          { id: '图13.7-1', alt: '15 号元素磷信息卡（密度、熔沸点、氧化态、晶体类型及发现史）' }
         ]
       },
       {
         num: 14, group: 'element', title: '第14章 VIA族元素：氧和硫',
-        subtitle: '氧与臭氧、氧化物、H₂S、SO₂ 酸雨、接触法制硫酸',
-        outline: ['14.1 氧', '14.2 臭氧', '14.3 氧化物', '14.4 硫', '14.5 H₂S', '14.6 SO₂/酸雨', '14.7 接触法制硫酸', '14.8 SO₄²⁻检验'],
+        subtitle: '已同步《氧族元素指南.md》· 氧/氧化物、SO₂ 与浓硫酸',
+        outline: ['14.1 氧', '14.2 臭氧', '14.3 氧化物与过氧化物', '14.6 SO₂', '14.7 硫酸'],
         elements: [8, 16],
         sections: [
           {
-            h: '接触法工业制硫酸与重要硫酸盐',
+            h: '核心概念与结构参数',
             items: [
-              '三步核心反应：① 4FeS₂ + 11O₂ =（高温）= 2Fe₂O₃ + 8SO₂（制 SO₂）；② 2SO₂ + O₂ ⇌（<strong>V₂O₅</strong>、450℃）2SO₃；③ <strong>98.3% 浓 H₂SO₄ 吸收 SO₃</strong> 再稀释（防酸雾）。',
-              '浓硫酸特性：<strong>吸水性、脱水性、强氧化性</strong>（与 Cu 加热放 SO₂，常温钝化 Fe/Al）。',
-              '重要硫酸盐：胆矾 CuSO₄·5H₂O、绿矾 FeSO₄·7H₂O、芒硝 Na₂SO₄·10H₂O、石膏 CaSO₄·2H₂O、明矾。'
+              '氧气：常温无色无臭无味气体，1 L 水约溶 30 mL，液态/固态呈浅蓝色 [待核对：原PPT将地壳存在形式写作 SiO，疑为 SiO₂]。',
+              '结构锚点数据：<strong>H₂O₂</strong> 二面角 94°、键角 97°、O—O 键长 1.49 Å；<strong>SO₂</strong> 键角 119°、S—O 键长 143.1 pm；<strong>H₂SO₄</strong> S=O 142.2 pm、S—O 157.4 pm、O—H 97 pm。',
+              '<strong>14.4、14.5 节（硫单质、H₂S）</strong>及 14.6.2（酸雨形成正文）、14.7（吸水/脱水性前两项）在当前来源中未完整展开 [待核对]。'
             ]
           },
           {
-            h: 'H₂S、SO₂ 酸雨与 SO₄²⁻ 检验',
+            h: '重要反应与需对照原图配平清单',
             items: [
-              '<strong>H₂S 检验</strong>：臭鸡蛋气味，使湿润<strong>醋酸铅试纸变黑（PbS↓）</strong>；实验室制法：FeS + H₂SO₄(稀) = FeSO₄ + H₂S↑。',
-              '<strong>SO₂ 与酸雨</strong>：SO₂ 溶水生成 H₂SO₃ 后被氧化成 H₂SO₄（pH &lt; 5.6 称酸雨）；可用石灰石脱硫（CaCO₃ + SO₂ → CaSO₃ → CaSO₄）。',
-              '<strong>SO₄²⁻ 检验</strong>：先加足量<strong>稀盐酸酸化</strong>（排除 Ag⁺、CO₃²⁻、SO₃²⁻ 干扰），再滴 BaCl₂ 生白色 BaSO₄ 沉淀。'
+              '碱性氧化物与酸：2HCl + CuO → CuCl₂ + H₂O；3H₂SO₄ + Fe₂O₃ → Fe₂(SO₄)₃ + 3H₂O。',
+              '两性氧化物：Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O [需对照原图配平：活动7漏写 AlCl₃ 前系数 2]。',
+              'H₂O₂ 氧化 PbS：PbS(黑) + 4H₂O₂ → PbSO₄(白) + 4H₂O [需对照原图配平：原文左端写 2H₂O₂]。',
+              'H₂SO₃ 氧化：2H₂SO₃ + O₂ → 2H₂SO₄ [需对照原图配平：原文右端漏系数 2]。',
+              'SO₂ 催化氧化：2SO₂ + O₂ ⇌ 2SO₃ [需对照原图配平：原文左端漏系数 2]。',
+              'SO₂ 还原 KMnO₄（褪色）：5SO₂ + 2KMnO₄ + 2H₂O → 2MnSO₄ + K₂SO₄ + 2H₂SO₄ [需对照原图配平：右端漏系数 2]。',
+              'S 与浓硫酸：S + 2H₂SO₄(浓) =（Δ）= 3SO₂↑ + 2H₂O [需对照原图配平：左端原文漏系数 2]。'
             ]
           }
+        ],
+        reviewNotes: [
+          '[待核对] 氧族通性反应具体方程式未单独列出；存在形式写 SiO（疑为 SiO₂）',
+          '[待核对] 14.2 节臭氧是否含分子结构图；14.3 KO₂ 超氧化物展开页缺失内容；活动 12 缺反应式',
+          '[需对照原图配平] Al₂O₃ + 6HCl 活动7漏 2；PbS + H₂O₂ 应为 4H₂O₂；2H₂SO₃ + O₂ 应得 2H₂SO₄',
+          '[需对照原图配平] SO₂ + O₂ 应为 2SO₂；SO₂ 还原 K₂Cr₂O₇ 水系数需核对；SO₂ 还原 KMnO₄ 应得 2H₂SO₄；S + 浓H₂SO₄ 应为 2H₂SO₄',
+          '[待核对] 14.4/14.5 节（硫、H₂S）、14.6.2 酸雨正文、14.7 吸水性/脱水性前 2 点在当前来源中缺失'
+        ],
+        mediaAnchors: [
+          { id: '图14.0-1~3', alt: '氧族周期表位置图、单质物理性质汇总表与化学性质递增趋势表' },
+          { id: '图14.1-1', alt: 'H₂O₂ 在 MnO₂ 催化下分解制氧装置图（分液漏斗、锥形瓶、排水法）' },
+          { id: '图14.3-1~3', alt: 'H₂O₂ 分子结构图（94°/97°/1.49 Å）、Na₂O₂ 电子式及淡黄色粉末实物图' },
+          { id: '图14.6-1~2', alt: 'SO₂ 分子结构图（119°/143.1 pm）与工业烟囱大气污染图' },
+          { id: '图14.7-1~2', alt: '浓硫酸试剂瓶实物图与硫酸分子结构图（142.2/157.4/97 pm）' }
         ]
       },
       {
         num: 15, group: 'element', title: '第15章 VIIA族元素：卤素',
-        subtitle: '氯气制取、氯碱工业、HCl、卤化物溶解性与卤氧酸',
-        outline: ['15.1 卤素性质', '15.2.1 实验室制 Cl₂', '15.2.2 氯碱工业', '15.3 氯化氢', '15.4 卤化物溶解性', '15.5 卤氧酸'],
+        subtitle: '已同步《卤素化学知识库.md》· 卤素单质、氯气/HCl 与卤氧酸',
+        outline: ['15.1 卤素性质与氯水', '15.2 氯气制取与氯碱工业', '15.3 氯化氢', '15.4 卤化物溶解性', '15.5 卤氧酸'],
         elements: [9, 17, 35, 53, 47],
         sections: [
           {
-            h: '卤素递变、氯碱工业与 HCl',
-            items: [
-              '颜色/状态/氧化性（F₂ → I₂）：淡黄绿气 → 黄绿气 → 深红棕液 → 紫黑固；氧化性减弱，阴离子还原性 <strong>I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; F⁻</strong>。',
-              '实验室制 Cl₂：MnO₂ + 4HCl(浓) =（Δ）= MnCl₂ + Cl₂↑ + 2H₂O（饱和食盐水除 HCl，浓 H₂SO₄ 干燥）。',
-              '<strong>工业氯碱法</strong>：2NaCl + 2H₂O =（通电）= <strong>2NaOH + H₂↑ + Cl₂↑</strong>。',
-              'HCl 制备：工业 H₂ 与 Cl₂ 直接合成；实验室 NaCl(s) + H₂SO₄(浓) = NaHSO₄ + HCl↑。'
-            ]
+            h: '卤素单质性质与递变（依据笔记）',
+            table: {
+              headers: ['单质', '外观 / 状态', '密度 / 熔沸点', '溶解与显色', '保存 / 核对标记'],
+              rows: [
+                ['Br₂', '深红棕色液体', '3.119 g/L [待核对：疑为 g/cm³] · -7.2℃/58.78℃', '易溶酒精/CCl₄ 呈橙红色', '棕色瓶密封加水（水封）'],
+                ['NaClO', '淡黄绿色溶液 [待核对：仅配图未写文字色]', '强氧化性、腐蚀性、致敏性', '不燃，与盐酸混放 Cl₂', '避光密封保存']
+              ]
+            }
           },
           {
-            h: '卤化物溶解性与卤氧酸',
+            h: '核心反应与卤氧酸',
             items: [
-              '<strong>卤化银特征</strong>：AgF 易溶；<strong>AgCl（白）</strong>、<strong>AgBr（淡黄）</strong>、<strong>AgI（黄）</strong> 均不溶于稀硝酸，溶解度依次减小。',
-              '<strong>卤氧酸（以氯为例）</strong>：酸性递增 <strong>HClO &lt; HClO₂ &lt; HClO₃ &lt; HClO₄</strong>；HClO 为弱酸但氧化/漂白性强，见光易分解。'
+              '<strong>卤化银特征</strong>：AgCl（白）、AgBr（淡黄）、AgI（黄），均不溶于稀硝酸。',
+              '<strong>卤氧酸（+1/+3/+5/+7）</strong>：HClO₄（过氯酸）、HBrO₄ [待核对：表 15.5 中 +7 溴为空，后文出现]、HIO₄（过碘酸）；笔记标注氧化性 I &gt; Br &gt; Cl。',
+              '制漂白粉：2Cl₂ + 3Ca(OH)₂ → CaCl₂ + Ca(ClO)₂ + H₂O [需对照原图配平：原PPT Ca(OH)₂ 系数为 3]；漂白粉加盐酸：Ca(ClO)₂ + HCl → CaCl₂ + 2HClO [需对照原图配平：HCl 系数应为 2]。',
+              'P 与 I₂：原PPT写作 2P(s) + 5I₂(g) → 2PCl₃(s)（红色）[待核对：疑为 PI₃ 或 PI₅ 笔误]。'
             ]
           }
+        ],
+        reviewNotes: [
+          '[待核对] Br₂ 密度单位原PPT表 1 写作 3.119 g/L（疑为 g/cm³）',
+          '[待核对] NaClO 淡黄绿色原PPT仅配图未写文字颜色',
+          '[待核对] Fe 与 Cl₂ 燃烧（棕褐色烟）与活动 1 金属燃烧（白烟）未列方程式',
+          '[待核对] 2P + 5I₂ 产物原PPT写作 2PCl₃(s)，疑为 PI₃ 或 PI₅ 笔误；I₂ + H₂O 分别写生成 HI+HIO₃ 与 HI+HIO',
+          '[需对照原图配平] 制漂白粉 Ca(OH)₂ 系数原文为 3；漂白粉与 HCl 反应 HCl 系数应为 2',
+          '[待核对] 表 15.5 中 +7 价溴为空，后文出现 HBrO₄'
+        ],
+        mediaAnchors: [
+          { id: '图1–4 (15.1)', alt: '卤族单质物理性质表、水/酒精/CCl₄ 显色对照及液氯/新制/久置氯水对比与用途导图' },
+          { id: '图5–7 (15.2)', alt: 'MnO₂ + 浓HCl 制氯气装置图、双线桥电子转移图、氯碱工业电解槽结构图' },
+          { id: '图8–11 (15.3)', alt: 'HCl 喷泉实验、NH₃/HCl 白环扩散管、实验室制 HCl 防倒吸及工业盐酸工艺图' },
+          { id: '图12–13 (15.4–15.5)', alt: 'AgCl/AgBr/AgI 沉淀试管实拍对比图与卤氧酸（+1/+3/+5/+7）对照表' }
         ]
       },
       {
         num: 16, group: 'element', title: '第16章 过渡元素',
-        subtitle: '通性、铁（检验与炼铁炼钢）、铜（检验与冶炼）',
-        outline: ['16.1 概论', '16.2 通性', '16.3.1–16.3.3 铁与检验', '16.3.4 炼铁炼钢', '16.4.1–16.4.3 铜与检验', '16.4.4 铜的冶炼'],
+        subtitle: '已同步《过渡元素化学.md》· 通性、铁/铜检验与冶炼配平核对',
+        outline: ['16.1–16.2 过渡元素通性', '16.3 铁与高炉炼铁', '16.4 铜与火法炼铜'],
         elements: [24, 25, 26, 29, 30, 47],
         sections: [
           {
-            h: '过渡元素四大通性',
+            h: '核心概念与通性',
             items: [
-              '均为金属，熔沸点/硬度一般较高；① <strong>多种氧化态（变价）</strong>；② <strong>多数离子水溶液有颜色</strong>（Fe²⁺ 浅绿、Fe³⁺ 棕黄、Cu²⁺ 蓝、MnO₄⁻ 紫红、Cr₂O₇²⁻ 橙红）；③ <strong>易形成配合物</strong>；④ <strong>常用作催化剂</strong>（Fe、Ni、Pt、V₂O₅ 等）。'
+              '物理特征：高熔点、高沸点、高硬度、大密度，良好光泽、延展性、导电导热性，可形成合金 [待核对：原PPT“可形”处被截断]。',
+              '水合离子与配合物：<strong>Cu(NH₃)₄²⁺</strong>（平面正方形深蓝）、<strong>Co(NH₃)₄Cl₂⁺</strong>（八面体）、<strong>Fe(H₂O)₆²⁺</strong>；Ag⁺ 加少量氨水生 AgOH/Ag₂O 沉淀 [待核对：两页颜色描述分别为白与褐]。',
+              '<strong>高炉结构</strong>：炉喉、炉身、炉腰、炉腹、炉缸五部分及各温区核心反应。'
             ]
           },
           {
-            h: '铁与铜的检验及工业冶炼',
+            h: '铁与铜核心反应与需配平清单',
             items: [
-              '<strong>Fe³⁺ / Fe²⁺ 检验</strong>：Fe³⁺ + KSCN → 血红色；Fe²⁺ + K₃[Fe(CN)₆] → 蓝色沉淀，或加 NaOH 由白变灰绿再变红褐。',
-              '<strong>高炉炼铁与炼钢</strong>：Fe₂O₃ + 3CO =（高温）= 2Fe + 3CO₂（石灰石造渣除 SiO₂）；炼钢通入 O₂ 降碳（生铁 2%~4.3% → 钢 0.03%~2%）。',
-              '<strong>Cu²⁺ 检验</strong>：加 NaOH 生蓝色絮状 Cu(OH)₂（加热变黑 CuO）；加过量氨水变为<strong>深蓝色 [Cu(NH₃)₄]²⁺</strong>。',
-              '<strong>铜的冶炼</strong>：火法炼铜得粗铜，再通过<strong>电解精炼</strong>提纯（粗铜作阳极、纯铜作阴极、CuSO₄ 作电解液）；湿法炼铜 Fe + CuSO₄ = FeSO₄ + Cu。'
+              'Fe + CuSO₄ → FeSO₄ + Cu [待核对：原PPT误标“点燃”，实为溶液置换]。',
+              'Fe + 2Fe³⁺ → 3Fe²⁺ [待核对：原PPT单质页误标“点燃”，探究3为溶液反应]。',
+              'Fe₂O₃ → 4Fe₃O₄ + O₂ [需对照原图配平]；Fe²⁺/Fe³⁺ 与 H₂S 反应 [需对照原图配平]。',
+              'CuSO₄ 高温分解：CuSO₄ → CuO + SO₃ [需对照原图配平/确认气体符号]。',
+              '火法炼铜三步：2CuFeS₂ + O₂ → Cu₂S + 2FeS + SO₂；Cu₂S + 3O₂ → Cu₂O + 2SO₂；2Cu₂O + Cu₂S → 6Cu + SO₂ [均需对照原图配平]。'
             ]
           }
+        ],
+        reviewNotes: [
+          '[待核对] 原PPT“不同过渡金属之间可形”处被截断',
+          '[待核对] Ag⁺ 加少量氨水沉淀颜色两页分别为褐色与白色；Cu²⁺ 加少量氨水生成碱式硫酸铜式 [需对照原图配平]',
+          '[待核对] Fe + CuSO₄ 与 Fe + 2Fe³⁺ 原PPT单质页误标“点燃”（实为溶液反应）',
+          '[需对照原图配平] Fe₂O₃ → 4Fe₃O₄ + O₂；Fe²⁺/Fe³⁺ 与 H₂S 反应；CuSO₄ 高温分解',
+          '[待核对] 铜绿形成、Cu 与卤素/S/O₂ 及与氧化性酸的具体方程式在原PPT中缺失',
+          '[需对照原图配平] 火法炼铜黄铜矿焙烧与吹炼三步方程式'
+        ],
+        mediaAnchors: [
+          { id: '图1–3 (16.1–16.2)', alt: '第一/二/三过渡系位置表、Sc~Zn 3d/4s 轨道盒图（标 Cr/Cu 特例）与氧化态分布图' },
+          { id: '图4–5 (16.2)', alt: 'Mn/Fe/Co/Ni/Cu/Zn 水合离子颜色实拍图与 Cu(NH₃)₄²⁺/Co/Fe 配合物结构图' },
+          { id: '图6–8 (16.3)', alt: 'Fe/Fe²⁺/Fe³⁺ 价层轨道对比图、FeO/Fe₂O₃/Fe₃O₄ 粉末外观图、炼铁高炉五部分结构图' },
+          { id: '图9–11 (16.4)', alt: 'Cu/Cu⁺/Cu²⁺ 轨道盒图、20余种铜化合物色块对照表及孔雀石/自然铜/青铜器图' }
         ]
       }
     ];
-
 
     /* =====================================================================
      * 5c. Syllabus Chapter Spotlight Filters (Chapters 2, 9-16)
@@ -5111,23 +5436,23 @@
       { id:'na2o', formula:'Na₂O', name:'氧化钠', alias:[], cat:'oxide', chapters:[9], elements:[11,8], primary:[11],
         state:'白色固体，离子晶体', props:'强碱性氧化物，不稳定，加热可被 O₂ 氧化为 Na₂O₂',
         reactions:['Na₂O + H₂O = 2NaOH','2Na₂O + O₂ =（Δ）= 2Na₂O₂'],
-        prepAndUse:'Na 在常温空气中缓慢氧化生成', test:'溶于水无气体放出，得强碱性溶液' },
+        prepAndUse:'Na 在常温空气中缓慢氧化生成', test:'溶于水无气体放出，得强碱性溶液', appearance:'白色固体', acidBase:'碱性氧化物 [待核对：原PPT未展开酸碱反应细节]' },
       { id:'na2o2', formula:'Na₂O₂', name:'过氧化钠', alias:[], cat:'peroxide', chapters:[9,14], elements:[11,8], primary:[11,8],
         state:'淡黄色粉末，离子晶体（Na⁺:O₂²⁻=2:1）', props:'强氧化性、漂白性，非碱性氧化物（与水/CO₂ 均放 O₂）',
         reactions:['2Na₂O₂ + 2H₂O = 4NaOH + O₂↑','2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂'],
-        prepAndUse:'2Na + O₂ =（Δ）= Na₂O₂；呼吸面具/潜艇供氧剂、漂白剂', test:'淡黄色固体，遇水剧烈放 O₂' },
+        prepAndUse:'2Na + O₂ =（Δ）= Na₂O₂；呼吸面具/潜艇供氧剂、漂白剂', test:'淡黄色固体，遇水剧烈放 O₂', appearance:'淡黄色/黄色固体粉末', verifyNote:'[待核对：原PPT未提供晶体结构、过氧键及与水/CO₂反应]' },
       { id:'naoh', formula:'NaOH', name:'氢氧化钠', alias:['烧碱','火碱','苛性钠'], cat:'base', chapters:[9,15], elements:[11,8,1], primary:[11],
         state:'白色片状固体，极易潮解、强腐蚀性', props:'典型一元强碱，溶水大幅放热；吸收空气中 CO₂',
         reactions:['2NaOH + CO₂ = Na₂CO₃ + H₂O','NaOH + HCl = NaCl + H₂O'],
-        prepAndUse:'氯碱工业电解饱和食盐水制得；造纸、肥皂、铝土矿提纯', test:'酚酞变红，焰色黄色；须用橡胶塞保存' },
+        prepAndUse:'氯碱工业电解饱和食盐水制得；造纸、肥皂、铝土矿提纯', test:'酚酞变红，焰色黄色；须用橡胶塞保存', appearance:'[待核对：原PPT未提供外观与熔沸点]', acidBase:'强碱（完全解离出 Na⁺ 与 OH⁻）', thermalStability:'[待核对：原PPT未提供热稳定性数据]' },
       { id:'na2co3', formula:'Na₂CO₃', name:'碳酸钠', alias:['纯碱','苏打'], cat:'salt', chapters:[9,12], elements:[11,6,8], primary:[11,6],
         state:'白色粉末，易溶于水（溶解度大于 NaHCO₃）', props:'热稳定（不易分解）；水解显较强碱性',
         reactions:['Na₂CO₃ + 2HCl = 2NaCl + H₂O + CO₂↑','Na₂CO₃ + CO₂ + H₂O = 2NaHCO₃'],
-        prepAndUse:'侯氏制碱法；玻璃、肥皂、纺织、去油污', test:'常温加 CaCl₂ 立刻产生白色 CaCO₃ 沉淀' },
+        prepAndUse:'侯氏制碱法；玻璃、肥皂、纺织、去油污', test:'常温加 CaCl₂ 立刻产生白色 CaCO₃ 沉淀', appearance:'常温下为白色无气味粉末或颗粒', acidBase:'[待核对：原PPT未说明水溶液碱性/pH]', thermalStability:'[待核对：原PPT未提供热稳定性对比]' },
       { id:'nahco3', formula:'NaHCO₃', name:'碳酸氢钠', alias:['小苏打'], cat:'salt', chapters:[9,12], elements:[11,6,8,1], primary:[11,6],
         state:'白色细小晶体，可溶于水', props:'弱碱性，受热易分解；与酸反应比纯碱更迅速',
         reactions:['2NaHCO₃ =（Δ）= Na₂CO₃ + CO₂↑ + H₂O','NaHCO₃ + HCl = NaCl + H₂O + CO₂↑'],
-        prepAndUse:'侯氏制碱法中间产物；烘焙发酵粉、治疗胃酸过多、灭火器', test:'加热放 CO₂；常温加 CaCl₂ 无明显沉淀' },
+        prepAndUse:'侯氏制碱法中间产物；烘焙发酵粉、治疗胃酸过多、灭火器', test:'加热放 CO₂；常温加 CaCl₂ 无明显沉淀', appearance:'[待核对：原PPT未提供物理外观]', acidBase:'[待核对：原PPT未说明水溶液酸碱性]', thermalStability:'[待核对：原PPT未提供受热分解反应]' },
       { id:'k2o', formula:'K₂O', name:'氧化钾', alias:[], cat:'oxide', chapters:[9], elements:[19,8], primary:[19],
         state:'白色固体（略带微黄）', props:'极强碱性氧化物，与水反应剧烈放热',
         reactions:['K₂O + H₂O = 2KOH'],
@@ -5135,7 +5460,7 @@
       { id:'ko2', formula:'KO₂', name:'超氧化钾', alias:[], cat:'peroxide', chapters:[9,14], elements:[19,8], primary:[19,8],
         state:'橙黄色固体，含 O₂⁻ 离子', props:'极强氧化性，遇水或 CO₂ 均放出 O₂',
         reactions:['4KO₂ + 2CO₂ = 2K₂CO₃ + 3O₂'],
-        prepAndUse:'K 在空气中燃烧生成；高效急救供氧剂', test:'橙黄色固体，遇水剧烈放 O₂' },
+        prepAndUse:'K 在空气中燃烧生成；高效急救供氧剂', test:'橙黄色固体，遇水剧烈放 O₂', appearance:'[待核对：原PPT未说明颜色与物态]', verifyNote:'[待核对：原PPT未展开性质，仅注明钾在氧气中稍加热生成]' },
       { id:'k2co3', formula:'K₂CO₃', name:'碳酸钾', alias:['草木灰'], cat:'salt', chapters:[9], elements:[19,6,8], primary:[19],
         state:'白色晶体，易溶于水', props:'强碱弱酸盐，水解显碱性；性质类比 Na₂CO₃',
         reactions:['K₂CO₃ + 2HCl = 2KCl + H₂O + CO₂↑'],
@@ -5145,7 +5470,7 @@
       { id:'mgo', formula:'MgO', name:'氧化镁', alias:['苦土'], cat:'oxide', chapters:[10], elements:[12,8], primary:[12],
         state:'白色粉末，熔点高达 ~2850℃，难溶于水', props:'碱性氧化物，耐高温',
         reactions:['MgO + 2HCl = MgCl₂ + H₂O'],
-        prepAndUse:'MgCO₃ 高温煅烧；高炉耐火材料、绝缘材料', test:'溶于稀酸得无色 Mg²⁺ 溶液' },
+        prepAndUse:'MgCO₃ 高温煅烧；高炉耐火材料、绝缘材料', test:'溶于稀酸得无色 Mg²⁺ 溶液', appearance:'白色粉末', acidBase:'碱性氧化物', verifyNote:'[待核对：煅烧温度存在 950℃ / 550℃ / 250~800℃ 差异]' },
       { id:'mgoh2', formula:'Mg(OH)₂', name:'氢氧化镁', alias:[], cat:'base', chapters:[10], elements:[12,8,1], primary:[12],
         state:'白色难溶固体', props:'中强/弱碱，不溶于过量 NaOH，可溶于 NH₄Cl 溶液',
         reactions:['Mg(OH)₂ + 2HCl = MgCl₂ + 2H₂O'],
@@ -5157,11 +5482,11 @@
       { id:'cao', formula:'CaO', name:'氧化钙', alias:['生石灰'], cat:'oxide', chapters:[10], elements:[20,8], primary:[20],
         state:'白色块状或粉末，吸水性极强', props:'强碱性氧化物，遇水剧烈放热',
         reactions:['CaO + H₂O = Ca(OH)₂','CaO + SiO₂ =（高温）= CaSiO₃'],
-        prepAndUse:'CaCO₃ 高温煅烧；干燥剂、建筑材料、脱硫剂', test:'加水显著放热，溶液显强碱性' },
+        prepAndUse:'CaCO₃ 高温煅烧；干燥剂、建筑材料、脱硫剂', test:'加水显著放热，溶液显强碱性', appearance:'白色粉末', acidBase:'强碱性氧化物', verifyNote:'[待核对：原PPT 10.3制取第1条误写为镁燃烧生成氧化镁]' },
       { id:'caoh2', formula:'Ca(OH)₂', name:'氢氧化钙', alias:['熟石灰','消石灰','澄清石灰水'], cat:'base', chapters:[10], elements:[20,8,1], primary:[20],
         state:'白色微溶粉末，溶解度随温度升高而降低', props:'强碱，澄清溶液用于检验 CO₂',
         reactions:['Ca(OH)₂ + CO₂ = CaCO₃↓ + H₂O','2Ca(OH)₂ + 2Cl₂ = CaCl₂ + Ca(ClO)₂ + 2H₂O'],
-        prepAndUse:'CaO + H₂O；建筑砂浆、波尔多液、改良酸性土壤、制漂白粉', test:'通 CO₂ 先变浑浊后变澄清' },
+        prepAndUse:'CaO + H₂O；建筑砂浆、波尔多液、改良酸性土壤、制漂白粉', test:'通 CO₂ 先变浑浊后变澄清', acidBase:'强碱', verifyNote:'[待核对：原PPT氢氧化钙页笔误“生成对应的钙盐氢氧化钙”]' },
       { id:'caco3', formula:'CaCO₃', name:'碳酸钙', alias:['石灰石','大理石','方解石'], cat:'salt', chapters:[10,12], elements:[20,6,8], primary:[20,6],
         state:'白色难溶固体', props:'高温分解放 CO₂；遇含 CO₂ 的水缓慢溶解形成 Ca(HCO₃)₂',
         reactions:['CaCO₃ =（高温）= CaO + CO₂↑','CaCO₃ + CO₂ + H₂O ⇌ Ca(HCO₃)₂'],
@@ -5169,17 +5494,17 @@
       { id:'caso4', formula:'CaSO₄·2H₂O', name:'二水合硫酸钙', alias:['生石膏','熟石膏(半水)'], cat:'salt', chapters:[10,14], elements:[20,16,8,1], primary:[20,16],
         state:'白色微溶固体', props:'加热失水成熟石膏 2CaSO₄·H₂O，遇水重新凝固',
         reactions:['2(CaSO₄·2H₂O) =（Δ）= 2CaSO₄·H₂O + 3H₂O'],
-        prepAndUse:'模型雕塑、医疗绷带、调节水泥凝结时间', test:'微溶于水，焰色呈砖红色' },
+        prepAndUse:'模型雕塑、医疗绷带、调节水泥凝结时间', test:'微溶于水，焰色呈砖红色', appearance:'白色粉末', verifyNote:'[待核对：熟石膏文字 CaSO₄·H₂O 与反应式 (CaSO₄)₂H₂O 不一致]' },
 
       // Ch 11: IIIA 铝
       { id:'al2o3', formula:'Al₂O₃', name:'氧化铝', alias:['刚玉','铝矾土'], cat:'oxide', chapters:[11], elements:[13,8], primary:[13],
         state:'白色难溶固体，熔点 ~2050℃，硬度极大', props:'经典两性氧化物，既溶强酸又溶强碱',
         reactions:['Al₂O₃ + 6HCl = 2AlCl₃ + 3H₂O','Al₂O₃ + 2NaOH + 3H₂O = 2Na[Al(OH)₄]'],
-        prepAndUse:'电解熔融 Al₂O₃（加冰晶石）冶炼铝；耐火材料、红/蓝宝石', test:'分别加过量盐酸和 NaOH 均可溶解' },
+        prepAndUse:'电解熔融 Al₂O₃（加冰晶石）冶炼铝；耐火材料、红/蓝宝石', test:'分别加过量盐酸和 NaOH 均可溶解', appearance:'白色无臭无味固体', acidBase:'两性氧化物', thermalStability:'熔点 2054℃、沸点 2980℃', verifyNote:'[待核对：原PPT 11.2节写为“溶于水”，疑漏“难/不”字]' },
       { id:'aloh3', formula:'Al(OH)₃', name:'氢氧化铝', alias:[], cat:'base', chapters:[11], elements:[13,8,1], primary:[13],
         state:'白色胶状难溶沉淀', props:'经典两性氢氧化物；溶于强酸强碱，但<strong>不溶于过量氨水</strong>',
         reactions:['Al(OH)₃ + 3HCl = AlCl₃ + 3H₂O','Al(OH)₃ + NaOH = Na[Al(OH)₄]'],
-        prepAndUse:'Al³⁺ 与氨水反应制备；抗酸胃药、阻燃剂、净水吸附', test:'溶于强碱但过量氨水不溶解（区别 Zn(OH)₂）' },
+        prepAndUse:'Al³⁺ 与氨水反应制备；抗酸胃药、阻燃剂、净水吸附', test:'溶于强碱但过量氨水不溶解（区别 Zn(OH)₂）', appearance:'非晶形白色粉末/胶状', acidBase:'两性（不溶于过量氨水）' },
       { id:'alum', formula:'KAl(SO₄)₂·12H₂O', name:'十二水合硫酸铝钾', alias:['明矾'], cat:'salt', chapters:[11,14], elements:[19,13,16,8,1], primary:[13,16],
         state:'无色八面体结晶，易溶于水', props:'复盐；Al³⁺ 水解生成带正电的 Al(OH)₃ 胶体吸附泥沙',
         reactions:['Al³⁺ + 3H₂O ⇌ Al(OH)₃(胶体) + 3H⁺'],
@@ -5193,7 +5518,7 @@
       { id:'co', formula:'CO', name:'一氧化碳', alias:['煤气'], cat:'oxide', chapters:[12], elements:[6,8], primary:[6],
         state:'无色无味有毒气体，难溶于水', props:'不成盐氧化物；可燃性与强还原性',
         reactions:['2CO + O₂ =（点燃）= 2CO₂','Fe₂O₃ + 3CO =（高温）= 2Fe + 3CO₂'],
-        prepAndUse:'水煤气/发生炉煤气主要成分；高炉炼铁还原剂', test:'燃烧呈蓝色火焰且产物使澄清石灰水变浑浊' },
+        prepAndUse:'水煤气/发生炉煤气主要成分；高炉炼铁还原剂', test:'燃烧呈蓝色火焰且产物使澄清石灰水变浑浊', appearance:'无色无味无刺激有毒气体', acidBase:'— [待核对：原PPT未标注酸碱性]', thermalStability:'熔点 -205.1℃、沸点 -191.5℃' },
       { id:'co2', formula:'CO₂', name:'二氧化碳', alias:['干冰(固态)'], cat:'oxide', chapters:[12], elements:[6,8], primary:[6],
         state:'无色无味气体；固态干冰常压升华', props:'酸性氧化物；不支持燃烧（但 Mg 可在其中燃烧）',
         reactions:['CO₂ + H₂O ⇌ H₂CO₃','2Mg + CO₂ =（点燃）= 2MgO + C'],
@@ -5205,7 +5530,7 @@
       { id:'sio2', formula:'SiO₂', name:'二氧化硅', alias:['石英','水晶','硅石'], cat:'oxide', chapters:[12], elements:[14,8], primary:[14],
         state:'无色透明/白色极硬固体，共价晶体，熔点极高', props:'酸性氧化物，不溶于水与一般酸；可与 HF 及强碱反应',
         reactions:['SiO₂ + 4HF = SiF₄↑ + 2H₂O','SiO₂ + 2NaOH = Na₂SiO₃ + H₂O'],
-        prepAndUse:'光导纤维、玻璃原料、炼铁造渣被 CaO 除去', test:'极耐酸，能被氢氟酸溶解' },
+        prepAndUse:'光导纤维、玻璃原料、炼铁造渣被 CaO 除去', test:'极耐酸，能被氢氟酸溶解', acidBase:'酸性氧化物', verifyNote:'[待核对：12.3.2.pptx 玻璃原料写纯碱，但反应式写 NaOH]' },
       { id:'h2sio3', formula:'H₂SiO₃', name:'硅酸', alias:[], cat:'acid', chapters:[12], elements:[1,14,8], primary:[14],
         state:'白色胶状难溶固体（硅酸凝胶）', props:'极弱酸（酸性弱于 H₂CO₃），唯一不溶于水的常见无机酸',
         reactions:['Na₂SiO₃ + CO₂ + H₂O = Na₂CO₃ + H₂SiO₃↓'],
@@ -5217,7 +5542,7 @@
       { id:'sic', formula:'SiC', name:'碳化硅', alias:['金刚砂'], cat:'hc', chapters:[12], elements:[14,6], primary:[14,6],
         state:'深灰/绿色晶体，共价晶体', props:'硬度仅次于金刚石，极耐高温和氧化',
         reactions:['SiO₂ + 3C =（高温）= SiC + 2CO↑'],
-        prepAndUse:'砂轮磨料、耐高温陶瓷、第三代半导体', test:'极硬且化学性质极其稳定' },
+        prepAndUse:'砂轮磨料、耐高温陶瓷、第三代半导体', test:'极硬且化学性质极其稳定', appearance:'纯品无色透明；工业品浅黄/绿/蓝/黑', acidBase:'— [待核对：原PPT未标注酸碱性]' },
 
       // Ch 13: VA 氮磷
       { id:'nh3', formula:'NH₃', name:'氨气', alias:['氨'], cat:'hc', chapters:[13], elements:[7,1], primary:[7],
@@ -5231,11 +5556,11 @@
       { id:'no', formula:'NO', name:'一氧化氮', alias:[], cat:'oxide', chapters:[13], elements:[7,8], primary:[7],
         state:'无色有毒气体，难溶于水', props:'不成盐氧化物；常温遇空气迅速被氧化成红棕色 NO₂',
         reactions:['2NO + O₂ = 2NO₂'],
-        prepAndUse:'氨催化氧化产物、稀硝酸与铜反应产物', test:'暴露于空气中无色气体立刻变红棕色' },
+        prepAndUse:'氨催化氧化产物、稀硝酸与铜反应产物', test:'暴露于空气中无色气体立刻变红棕色', appearance:'无色有毒气体 [待核对：无味 vs 刺激性气味]', acidBase:'非酸性氧化物（不是酸酐）' },
       { id:'no2', formula:'NO₂', name:'二氧化氮', alias:[], cat:'oxide', chapters:[13], elements:[7,8], primary:[7],
         state:'红棕色刺激性有毒气体，易液化', props:'非硝酸酸酐（与水发生歧化反应）；光化学烟雾成因之一',
         reactions:['3NO₂ + H₂O = 2HNO₃ + NO','2NO₂ ⇌ N₂O₄（可逆平衡，降温颜色变浅）'],
-        prepAndUse:'浓硝酸与铜反应产物、工业硝酸中间体', test:'红棕色气体，溶于水颜色褪去得酸性溶液' },
+        prepAndUse:'浓硝酸与铜反应产物、工业硝酸中间体', test:'红棕色气体，溶于水颜色褪去得酸性溶液', appearance:'红棕色刺激性有毒气体', acidBase:'非酸性氧化物（与水歧化）', verifyNote:'[待核对：原文提及生成 HNO₂ 但未给方程式]' },
       { id:'hno3', formula:'HNO₃', name:'硝酸', alias:[], cat:'acid', chapters:[13], elements:[1,7,8], primary:[7],
         state:'无色易挥发液体（浓硝酸呈微黄）', props:'强酸、强氧化性（浓配 Cu 得 NO₂，稀配 Cu 得 NO）；常温钝化 Fe/Al',
         reactions:['Cu + 4HNO₃(浓) = Cu(NO₃)₂ + 2NO₂↑ + 2H₂O','3Cu + 8HNO₃(稀) = 3Cu(NO₃)₂ + 2NO↑ + 4H₂O'],
@@ -5269,7 +5594,7 @@
       { id:'so2', formula:'SO₂', name:'二氧化硫', alias:[], cat:'oxide', chapters:[14], elements:[16,8], primary:[16],
         state:'无色刺激性气体，易溶于水', props:'酸性氧化物；可逆漂白品红；兼具还原性（主要）与弱氧化性',
         reactions:['2SO₂ + O₂ ⇌（V₂O₅、Δ）2SO₃','SO₂ + Cl₂ + 2H₂O = H₂SO₄ + 2HCl'],
-        prepAndUse:'接触法制硫酸原料、葡萄酒防腐；导致酸雨（需脱硫）', test:'使品红溶液褪色，加热后恢复红色' },
+        prepAndUse:'接触法制硫酸原料、葡萄酒防腐；导致酸雨（需脱硫）', test:'使品红溶液褪色，加热后恢复红色', acidBase:'酸性氧化物', verifyNote:'[需对照原图配平：原PPT催化氧化/还原KMnO₄等反应缺系数 2]' },
       { id:'so3', formula:'SO₃', name:'三氧化硫', alias:[], cat:'oxide', chapters:[14], elements:[16,8], primary:[16],
         state:'标况下为无色固态针状晶体', props:'酸性氧化物（H₂SO₄ 酸酐），遇水剧烈放热形成酸雾',
         reactions:['SO₃ + H₂O = H₂SO₄'],
@@ -5277,7 +5602,7 @@
       { id:'h2so4', formula:'H₂SO₄', name:'硫酸', alias:['油矾(旧称)'], cat:'acid', chapters:[14], elements:[1,16,8], primary:[16],
         state:'无色油状高沸点液体，溶水剧烈放热', props:'二元强酸；浓硫酸具吸水性、脱水性与强氧化性（常温钝化 Fe/Al）',
         reactions:['Cu + 2H₂SO₄(浓) =（Δ）= CuSO₄ + SO₂↑ + 2H₂O','C + 2H₂SO₄(浓) =（Δ）= CO₂↑ + 2SO₂↑ + 2H₂O'],
-        prepAndUse:'接触法工业制得；“化学工业之母”，化肥、蓄电池、干燥剂', test:'先加稀盐酸酸化，再滴 BaCl₂ 生白色 BaSO₄ 沉淀' },
+        prepAndUse:'接触法工业制得；“化学工业之母”，化肥、蓄电池、干燥剂', test:'先加稀盐酸酸化，再滴 BaCl₂ 生白色 BaSO₄ 沉淀', appearance:'无色透明油状液体', verifyNote:'[待核对：原PPT 14.7节前两点吸水性/脱水性正文缺失]' },
       { id:'na2s2o3', formula:'Na₂S₂O₃', name:'硫代硫酸钠', alias:['大苏打','海波'], cat:'salt', chapters:[14], elements:[11,16,8], primary:[16],
         state:'无色透明晶体，易溶于水', props:'中等还原剂；遇酸发生歧化析出淡黄硫沉淀并放 SO₂',
         reactions:['I₂ + 2Na₂S₂O₃ = 2NaI + Na₂S₄O₆','Na₂S₂O₃ + H₂SO₄ = Na₂SO₄ + S↓ + SO₂↑ + H₂O'],
@@ -5311,11 +5636,11 @@
       { id:'naclo', formula:'NaClO', name:'次氯酸钠', alias:['84消毒液'], cat:'salt', chapters:[15], elements:[11,17,8], primary:[17],
         state:'常见为无色/淡黄绿色水溶液', props:'水解显碱性，具强氧化消毒性（忌与洁厕灵盐酸混用！）',
         reactions:['Cl₂ + 2NaOH = NaCl + NaClO + H₂O','NaClO + 2HCl = NaCl + Cl₂↑ + H₂O'],
-        prepAndUse:'漂白液 / 84 消毒液有效成分', test:'加酸产生黄绿色刺激性 Cl₂' },
+        prepAndUse:'漂白液 / 84 消毒液有效成分', test:'加酸产生黄绿色刺激性 Cl₂', appearance:'溶液（淡黄绿色）[待核对：原PPT仅配图未写文字色]' },
       { id:'caclo2', formula:'Ca(ClO)₂', name:'次氯酸钙', alias:['漂白粉(有效成分)'], cat:'salt', chapters:[15,10], elements:[20,17,8], primary:[17,20],
         state:'白色粉末（漂白粉含 CaCl₂ 与 Ca(ClO)₂）', props:'空气中吸 CO₂/H₂O 生成 HClO 发挥漂白作用',
         reactions:['2Cl₂ + 2Ca(OH)₂ = CaCl₂ + Ca(ClO)₂ + 2H₂O','Ca(ClO)₂ + CO₂ + H₂O = CaCO₃↓ + 2HClO'],
-        prepAndUse:'游泳池消毒、纸浆棉麻漂白（需密封防潮保存）', test:'加盐酸立即放出 Cl₂' },
+        prepAndUse:'游泳池消毒、纸浆棉麻漂白（需密封防潮保存）', test:'加盐酸立即放出 Cl₂', verifyNote:'[需对照原图配平：制漂白粉 Ca(OH)₂ 系数原文为 3；与 HCl 反应 HCl 系数应为 2]' },
       { id:'agcl', formula:'AgCl', name:'氯化银', alias:[], cat:'salt', chapters:[15], elements:[47,17], primary:[47,17],
         state:'白色难溶沉淀，见光缓慢变灰', props:'不溶于稀硝酸，可溶于氨水生成 [Ag(NH₃)₂]⁺',
         reactions:['Ag⁺ + Cl⁻ = AgCl↓','AgCl + 2NH₃·H₂O = [Ag(NH₃)₂]Cl + 2H₂O'],
@@ -5373,11 +5698,11 @@
       { id:'cuso4', formula:'CuSO₄·5H₂O', name:'五水合硫酸铜', alias:['胆矾','蓝矾'], cat:'salt', chapters:[16,14], elements:[29,16,8,1], primary:[29,16],
         state:'蓝色晶体（无水 CuSO₄ 为白色粉末）', props:'水溶液呈蓝色；CuSO₄ 溶液可作湿法炼铜与电镀电解液',
         reactions:['CuSO₄(白) + 5H₂O = CuSO₄·5H₂O(蓝)','Fe + CuSO₄ = FeSO₄ + Cu'],
-        prepAndUse:'配制波尔多液、检验水蒸气（无水粉末）、铜电解精炼液', test:'加过量氨水生成深蓝色 [Cu(NH₃)₄]²⁺' },
+        prepAndUse:'配制波尔多液、检验水蒸气（无水粉末）、铜电解精炼液', test:'加过量氨水生成深蓝色 [Cu(NH₃)₄]²⁺', verifyNote:'[需对照原图配平：高温分解 CuSO₄ → CuO + SO₃ 需确认气体符号]' },
       { id:'aqua_regia', formula:'HNO₃ + 3HCl', name:'王水', alias:['王水(浓硝酸:浓盐酸=1:3)'], cat:'other', chapters:[13,15], elements:[7,17,79,78], primary:[7,17,79,78],
         state:'橙黄色剧腐蚀性强酸混合液（体积比 1:3）', props:'强氧化性（HNO₃）与强配位性（Cl⁻）协同溶解 Au、Pt',
         reactions:['Au + HNO₃ + 4HCl = H[AuCl₄] + NO↑ + 2H₂O'],
-        prepAndUse:'现配现用，用于溶解贵金属金、铂及清洗玻璃器皿', test:'能溶解常规硝酸无法溶解的金箔' }
+        prepAndUse:'现配现用，用于溶解贵金属金、铂及清洗玻璃器皿', test:'能溶解常规硝酸无法溶解的金箔', appearance:'[待核对：硝酸.pptx 未描述王水颜色与外观]', verifyNote:'[待核对：原PPT未提现配现用条件]' }
     ];
 
     const COMPOUND_BY_ID = new Map(COMPOUNDS.map(c => [c.id, c]));
@@ -6170,9 +6495,13 @@
                       <summary>展开状态、用途与检验</summary>
                       <div class="cpd-more-body">
                         <div><strong>状态：</strong>${escapeHtml(c.state)}</div>
+                        ${c.appearance ? `<div><strong>颜色/外观：</strong>${escapeHtml(c.appearance)}</div>` : ''}
+                        ${c.acidBase ? `<div><strong>酸碱性：</strong>${escapeHtml(c.acidBase)}</div>` : ''}
+                        ${c.thermalStability ? `<div><strong>热稳定性/参数：</strong>${escapeHtml(c.thermalStability)}</div>` : ''}
                         ${c.reactions.slice(1).map(r => `<div><strong>反应：</strong>${escapeHtml(r)}</div>`).join('')}
                         <div><strong>用途：</strong>${escapeHtml(c.prepAndUse)}</div>
                         <div><strong>检验：</strong>${c.test}</div>
+                        ${c.verifyNote ? `<div class="cpd-verify-line">${escapeHtml(c.verifyNote)}</div>` : ''}
                       </div>
                     </details>
                   </div>
@@ -6944,16 +7273,39 @@
 
       const outlineHtml = `<div class="hb-outline">${ch.outline.map(o => `<span class="hb-outline-tag">${escapeHtml(o)}</span>`).join('')}</div>`;
 
+      const formatFlags = s => s.replace(/\[(待核对[^\]]*|需对照原图配平[^\]]*)\]/g, m => `<span class="verify-chip">${escapeHtml(m.replace(/^\[|\]$/g, ''))}</span>`);
+
       const sectionsHtml = ch.sections.map(sec => {
-        const listHtml = sec.items ? `<ul class="hb-list">${sec.items.map(it => `<li>${it}</li>`).join('')}</ul>` : '';
+        const listHtml = sec.items ? `<ul class="hb-list">${sec.items.map(it => `<li>${formatFlags(it)}</li>`).join('')}</ul>` : '';
         const tableHtml = sec.table
           ? `<div class="hb-table-wrap"><table class="hb-table">
               <thead><tr>${sec.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
-              <tbody>${sec.table.rows.map(row => `<tr>${row.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+              <tbody>${sec.table.rows.map(row => `<tr>${row.map(c => `<td>${formatFlags(escapeHtml(c))}</td>`).join('')}</tr>`).join('')}</tbody>
             </table></div>`
           : '';
         return `<section class="hb-section"><h4>${escapeHtml(sec.h)}</h4>${listHtml}${tableHtml}</section>`;
       }).join('');
+
+      const reviewHtml = (ch.reviewNotes && ch.reviewNotes.length)
+        ? `<details class="hb-review-box">
+            <summary>待核对 / 需配平清单（${ch.reviewNotes.length} 项）</summary>
+            <ul class="hb-review-list">${ch.reviewNotes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
+          </details>`
+        : '';
+
+      const mediaHtml = (ch.mediaAnchors && ch.mediaAnchors.length)
+        ? `<details class="hb-media-box">
+            <summary>预留图片槽位 · 视觉素材锚点（${ch.mediaAnchors.length} 处）</summary>
+            <div class="media-slot-grid">
+              ${ch.mediaAnchors.map(a => `
+                <div class="media-slot" role="img" aria-label="${escapeHtml(a.alt)}">
+                  <span class="media-slot-id">IMAGE SLOT · ${escapeHtml(a.id)}</span>
+                  <span class="media-slot-alt">alt: ${escapeHtml(a.alt)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </details>`
+        : '';
 
       elHbContent.innerHTML = `
         <div class="hb-head">
@@ -6965,6 +7317,8 @@
         </div>
         ${outlineHtml}
         ${sectionsHtml}
+        ${reviewHtml}
+        ${mediaHtml}
         <div class="hb-pager">
           <button type="button" class="btn btn-sm" id="hb-prev" ${prevCh ? '' : 'disabled'}>${prevCh ? '← ' + escapeHtml(prevCh.title) : '已是第一章'}</button>
           <button type="button" class="btn btn-sm" id="hb-next" ${nextCh ? '' : 'disabled'}>${nextCh ? escapeHtml(nextCh.title) + ' →' : '已是最后一章'}</button>
@@ -7078,9 +7432,13 @@
             <summary>展开状态、制备与检验</summary>
             <div class="cpd-more-body">
               <div><strong>状态：</strong>${escapeHtml(c.state)}</div>
+              ${c.appearance ? `<div><strong>颜色/外观：</strong>${escapeHtml(c.appearance)}</div>` : ''}
+              ${c.acidBase ? `<div><strong>酸碱性：</strong>${escapeHtml(c.acidBase)}</div>` : ''}
+              ${c.thermalStability ? `<div><strong>热稳定性/参数：</strong>${escapeHtml(c.thermalStability)}</div>` : ''}
               ${c.reactions.slice(1).map(r => `<div><strong>反应：</strong>${escapeHtml(r)}</div>`).join('')}
               <div><strong>制备/用途：</strong>${escapeHtml(c.prepAndUse)}</div>
               <div><strong>检验：</strong>${c.test}</div>
+              ${c.verifyNote ? `<div class="cpd-verify-line">${escapeHtml(c.verifyNote)}</div>` : ''}
             </div>
           </details>
           <div class="cmp-card-foot">
